@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved
+In progress
 
 ## Base branch
 
@@ -234,7 +234,9 @@ Questions put to the Product Owner, each with a recommendation. The plan was app
 ## Additional approvals required
 
 - Creating `go.mod`: module path, `go` line and `toolchain` line (gate 7), at the moment T1 writes the file.
+  - Approved by the Product Owner on 2026-12-07, immediately before T1 wrote the file.
 - Obtaining the Go 1.27.4 toolchain in the agent session (gate 7, installing tools): H1.
+  - H1 decided by the Product Owner on 2026-12-07, at the start of implementation: 1.27.4 confirmed as the latest 1.27 patch (highest stable `linux-amd64` entry in the `golang.org/toolchain` version list on proxy.golang.org), and a one-time, checksum-verified auto-download approved for the implementation session.
 - Editing `AGENTS.md` and `CLAUDE.md` (gate 6), at the moment of each edit.
 - Pushing the branch and opening the pull request (gate 10).
 - Merging the pull request (gate 1).
