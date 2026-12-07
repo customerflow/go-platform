@@ -1,0 +1,53 @@
+# Secrets and credentials. Never commit these; agents are denied access to them.
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.private/
+
+# Local Claude Code settings
+.claude/settings.local.json
+.claude/*.local.json
+
+# Git worktrees used for parallel agent work
+worktrees/
+.tmp/
+
+# Go build output
+/bin/
+/dist/
+/build/
+*.exe
+*.test
+*.out
+*.prof
+*.pprof
+coverage/
+coverage.*
+cover.out
+cpu.out
+mem.out
+trace.out
+
+# Go workspace files are local to a developer
+go.work
+go.work.sum
+
+# Vendoring is an architecture decision. Remove this line if an ADR adopts it.
+/vendor/
+
+# Tooling
+__pycache__/
+*.pyc
+node_modules/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
