@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Date
 
@@ -149,7 +149,7 @@ Rollback is a revert commit. `verify.sh` then returns to "skip if not installed"
 
 ## Decision record
 
-- [ ] Accepted (by, date):
+- [x] Accepted (by, date): Product Owner, 2026-12-07
 
 ## Related
 
