@@ -46,6 +46,7 @@ Instructions and skills tell an agent what it should do. Only the guard hook, th
 ├── LICENSE
 ├── .gitignore
 ├── .mcp.json.example            placeholder; MCP servers are enabled only after review
+├── go.mod                       module path, Go version, and toolchain
 ├── .claude/
 │   ├── settings.json            permission rules and hook registration
 │   ├── agents/                  8 agent definitions
@@ -63,6 +64,8 @@ Instructions and skills tell an agent what it should do. Only the guard hook, th
 │       ├── policies/            git, deployment, permissions
 │       └── templates/           feature request, bug report
 ├── examples/                    worked examples of the workflow artifacts
+├── internal/
+│   └── buildinfo/               reports how the running binary was built
 └── scripts/                     verify.sh, check-framework.sh, hook tests
 ```
 
@@ -113,4 +116,4 @@ The source repository has none of these. Each was built to the source's conventi
 
 ## Not included
 
-No always-on server, custom agent dashboard, autonomous production deployment, production database access, custom vector memory, or custom orchestration backend. No Go application code: no `go.mod`, no packages, and no database, authentication, HTTP, or Redis modules. Those begin in later, separately approved phases.
+No always-on server, custom agent dashboard, autonomous production deployment, production database access, custom vector memory, or custom orchestration backend. The Go module holds one package, `internal/buildinfo`, as [ADR 0001](../adr/0001-module-initialisation.md) specifies. There is no binary, and there are no database, authentication, HTTP, or Redis modules. Those begin in later, separately approved phases.

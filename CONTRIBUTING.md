@@ -56,9 +56,9 @@ The full policy is [docs/engineering/policies/git-policy.md](docs/engineering/po
 
 ## Writing Go
 
-Until the module-initialisation phase is approved, do not add Go code or `go.mod`.
+The Go module exists. `go.mod` and its first package, `internal/buildinfo`, were created as [ADR 0001](docs/adr/0001-module-initialisation.md) specifies. A new package needs an approved plan, and each further area of the platform or binary under `cmd/` is a separately approved phase. A new dependency, or any other change to `go.mod`, needs human approval at the moment of the change.
 
-After that:
+When you write Go:
 
 - Follow `.claude/rules/` and the `go-*` skills; start with `go-idioms`. The index is [docs/engineering/skills.md](docs/engineering/skills.md).
 - Record design decisions that will last as ADRs in `docs/adr/`.

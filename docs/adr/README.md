@@ -12,4 +12,11 @@ Record a decision here when it will constrain later work: package boundaries and
 - An ADR records the alternatives that were considered and why they were not chosen.
 - An accepted ADR is an input to `/plan-feature`. It does not authorize implementation.
 
-No decisions have been recorded yet. The first ones belong to the module-initialisation phase.
+## Index
+
+| ADR | Decision | Status | Date |
+|---|---|---|---|
+| [0001](0001-module-initialisation.md) | Module initialisation: module path, Go version, and initial layout | Accepted | 2026-12-07 |
+| [0002](0002-verification-tool-pinning.md) | Pin verification tools in a separate tools module | Accepted | 2026-12-07 |
+
+The status is the status of the decision, not of its implementation. Each ADR file is the record; this index repeats its Status and Date lines.
