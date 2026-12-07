@@ -18,7 +18,7 @@ The operating instructions for this repository are in `AGENTS.md`, imported here
 ## Commands
 
 ```bash
-./scripts/verify.sh            # gofmt, go vet, go build, go test -race (skipped until go.mod exists)
+./scripts/verify.sh            # gofmt, go mod checks, go vet, go build, go test -race
 ./scripts/check-framework.sh   # validates .claude/, the guard hook, and the engineering documents
 python3 scripts/test_hooks.py  # the guard hook's own tests
 ```

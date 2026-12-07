@@ -6,7 +6,7 @@ This file is the single source of operating instructions for every AI agent in t
 
 ## Repository state
 
-This repository currently holds the engineering foundation only. There is no `go.mod` and no Go package yet. Creating the module, and each area of the platform after it, is a separately approved phase. Do not create Go application code, `go.mod`, or platform modules until the human approves that phase.
+This repository holds the engineering foundation and the Go module `github.com/customerflow/go-platform`, created as ADR 0001 (`docs/adr/0001-module-initialisation.md`) specifies. The module has one package, `internal/buildinfo`, and no binary or dependency. Each further area of the platform, any binary under `cmd/`, and any dependency is a separately approved phase. Do not start a platform area, add a binary or a dependency, or change `go.mod` until the human approves that phase.
 
 ## Required behavior
 

@@ -238,6 +238,7 @@ Questions put to the Product Owner, each with a recommendation. The plan was app
 - Obtaining the Go 1.27.4 toolchain in the agent session (gate 7, installing tools): H1.
   - H1 decided by the Product Owner on 2026-12-07, at the start of implementation: 1.27.4 confirmed as the latest 1.27 patch (highest stable `linux-amd64` entry in the `golang.org/toolchain` version list on proxy.golang.org), and a one-time, checksum-verified auto-download approved for the implementation session.
 - Editing `AGENTS.md` and `CLAUDE.md` (gate 6), at the moment of each edit.
+  - Both edits approved by the Product Owner on 2026-12-07, with the exact replacement text shown, immediately before each was made.
 - Pushing the branch and opening the pull request (gate 10).
 - Merging the pull request (gate 1).
 - If needed: switching to the single-line `go 1.27.4` form after the first CI run (gate 7).
