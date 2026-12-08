@@ -4,7 +4,7 @@ The Go platform for CustomerFlow, developed by a team of eight specialized AI ag
 
 ## Status
 
-**Phase 1: engineering foundation.** This repository currently contains the agentic engineering system and nothing else: agents, skills, workflows, guardrails, CI, and documentation. There is no `go.mod` and no Go package yet. Module initialisation and each area of the platform are later phases, each started only after human approval.
+**Phase 2: module initialisation.** This repository contains the agentic engineering system (agents, skills, workflows, guardrails, CI, and documentation) and the Go module `github.com/customerflow/go-platform`. The module has one package, `internal/buildinfo`, which reports how a binary was built. It has no binary and no dependency. The module path, Go version, and initial layout are recorded in [ADR 0001](docs/adr/0001-module-initialisation.md). Each area of the platform is a later phase, started only after human approval.
 
 The engineering system is adapted from [customerflow/agentic-engineering](https://github.com/customerflow/agentic-engineering). What was reused and what changed for Go is recorded in [docs/engineering/architecture.md](docs/engineering/architecture.md).
 
@@ -26,7 +26,8 @@ This repository does not grant Claude Code access to GitHub, databases, or other
 sudo apt update
 sudo apt install -y git curl jq python3
 
-# 2. Go. Install a current release from https://go.dev/dl/ and confirm:
+# 2. Go. The required version is the one named in this repository's go.mod,
+#    on its toolchain line. Install it from https://go.dev/dl/ and confirm:
 go version
 
 # 3. Claude Code, using Anthropic's current official installer.
@@ -128,19 +129,21 @@ A guard hook and permission rules enforce the recognizable parts of this. They a
 AGENTS.md            operating instructions for every agent
 CLAUDE.md            imports AGENTS.md; Claude Code specifics
 CONTRIBUTING.md      development procedures
+go.mod               module path, Go version, and toolchain
 .claude/             agents, skills, rules, hooks, settings
 .github/             CI workflow and pull request template
 docs/engineering/    architecture, agents, skills, workflows, security, policies, templates
 docs/adr/            architecture decision records
 docs/plans/          implementation plans and their approvals
 examples/            worked examples
+internal/            Go packages; so far internal/buildinfo
 scripts/             verification and framework checks
 ```
 
 ## Commands
 
 ```bash
-./scripts/verify.sh            # gofmt, go vet, go build, go test -race (skipped until go.mod exists)
+./scripts/verify.sh            # gofmt, go mod checks, go vet, go build, go test -race
 ./scripts/check-framework.sh   # validates the engineering system, the guard hook, and scans for secrets
 ```
 
@@ -169,7 +172,6 @@ These need a human decision or a repository administrator. None can be settled f
 - **License.** `LICENSE` is a placeholder that reserves all rights. This repository is public; choose the license deliberately.
 - **Branch protection, code owners, and environments** on GitHub, listed in [docs/engineering/security.md](docs/engineering/security.md).
 - **Security contact** for private vulnerability reports.
-- **Module path and Go version**, decided in the module-initialisation phase.
 
 ## License
 
