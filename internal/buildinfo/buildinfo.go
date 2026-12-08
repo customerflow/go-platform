@@ -26,9 +26,9 @@ type Info struct {
 	// build was not stamped with version control information.
 	Revision string
 
-	// Time is the time of that commit, not the time of the build. It is the
-	// zero time when the build was not stamped or the recorded time is not
-	// in RFC 3339 form.
+	// Time is the time of that commit, not the time of the build, in UTC.
+	// It is the zero time when the build was not stamped or the recorded
+	// time is not in RFC 3339 form.
 	Time time.Time
 
 	// Modified reports whether the binary was built from a tree with
@@ -37,7 +37,7 @@ type Info struct {
 	Modified bool
 
 	// GoVersion is the version of the Go toolchain that built the binary,
-	// such as go1.27.4. It is "" when build information is unavailable.
+	// such as go1.27.0. It is "" when build information is unavailable.
 	GoVersion string
 }
 
@@ -76,9 +76,11 @@ func fromBuildInfo(bi *debug.BuildInfo, ok bool) Info {
 			info.Revision = s.Value
 		case "vcs.time":
 			// A time that does not parse is an unknown time, not a
-			// failure: the error is dropped and Time stays zero.
+			// failure: the error is dropped and Time stays zero. A time
+			// written with an offset is converted to UTC, so that equal
+			// instants give equal values on every host.
 			if t, err := time.Parse(time.RFC3339, s.Value); err == nil {
-				info.Time = t
+				info.Time = t.UTC()
 			}
 		case "vcs.modified":
 			info.Modified = s.Value == "true"

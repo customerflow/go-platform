@@ -32,7 +32,7 @@ Out of scope:
 **Module**
 
 1. `cat go.mod` shows exactly the directives `module github.com/customerflow/go-platform`, `go 1.27.0` and `toolchain go1.27.4`, and nothing else. The patch is the latest 1.27 release on implementation day, confirmed by the Product Owner; it is 1.27.4 as of 2026-12-07.
-2. `grep -cE '^(require|replace|exclude|tool|retract)' go.mod` prints `0`. `test ! -e go.sum && test ! -e go.work && test ! -d vendor` succeeds.
+2. `grep -cE '^(require|replace|exclude|tool|retract)([[:space:]]|\()' go.mod` prints `0`. (Corrected on 2026-12-08 with the Product Owner's approval: the original pattern had no anchor after the keyword, so `tool` matched the required `toolchain` line and the command printed `1`.) `test ! -e go.sum && test ! -e go.work && test ! -d vendor` succeeds.
 3. `go list ./...` prints exactly `github.com/customerflow/go-platform/internal/buildinfo`. `go list -m all` prints exactly `github.com/customerflow/go-platform`.
 4. `git ls-files '*.go'` prints exactly `internal/buildinfo/buildinfo.go`, `internal/buildinfo/buildinfo_test.go` and `internal/buildinfo/doc.go`.
 5. `go list -deps -test -f '{{if not .Standard}}{{.ImportPath}}{{end}}' ./...` prints nothing outside `github.com/customerflow/go-platform/internal/buildinfo` and its test variants.
@@ -117,7 +117,7 @@ func fromBuildInfo(bi *debug.BuildInfo, ok bool) Info
 |---|---|---|
 | `Version` | `bi.Main.Version` | Verbatim. Empty and `(devel)` become `devel`. Never empty. |
 | `Revision` | setting `vcs.revision` | Verbatim. Absent gives empty. |
-| `Time` | setting `vcs.time` | Parsed as RFC 3339. Absent or malformed gives the zero time. |
+| `Time` | setting `vcs.time` | Parsed as RFC 3339 and converted to UTC (added after code review, approved by the Product Owner on 2026-12-08). Absent or malformed gives the zero time. |
 | `Modified` | setting `vcs.modified` | True only for the exact value `true`. |
 | `GoVersion` | `bi.GoVersion` | Verbatim. |
 

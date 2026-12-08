@@ -16,7 +16,7 @@ const (
 )
 
 // buildSettings returns settings that say nothing about version control. They
-// are the ones Go 1.27.4 records in this package's own test binary.
+// are the ones the Go command records in this package's own test binary.
 func buildSettings() []debug.BuildSetting {
 	return []debug.BuildSetting{
 		{Key: "-buildmode", Value: "exe"},
@@ -72,7 +72,7 @@ func TestFromBuildInfo(t *testing.T) {
 			want: Info{Version: "devel"},
 		},
 		{
-			// What Go 1.27.4 embeds in this package's test binary: the
+			// What the Go command embeds in this package's test binary: the
 			// placeholder version and no VCS settings.
 			name: "test binary",
 			bi: &debug.BuildInfo{
@@ -258,6 +258,11 @@ func TestFromBuildInfo(t *testing.T) {
 			}
 			if !got.Time.Equal(tt.want.Time) {
 				t.Errorf("Time = %v, want %v", got.Time, tt.want.Time)
+			}
+			// Whatever offset the stamp was written with, Time is in UTC,
+			// so the result does not depend on the host's time zone.
+			if loc := got.Time.Location(); loc != time.UTC {
+				t.Errorf("Time location = %v, want UTC", loc)
 			}
 			if got.Modified != tt.want.Modified {
 				t.Errorf("Modified = %t, want %t", got.Modified, tt.want.Modified)

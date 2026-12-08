@@ -2,7 +2,7 @@
 
 How the agentic engineering system in this repository is put together, what it reuses from [customerflow/agentic-engineering](https://github.com/customerflow/agentic-engineering), and what was changed for Go.
 
-This document describes the engineering system. The architecture of the Go platform itself does not exist yet; it will be decided through `/design-architecture` and recorded in `docs/adr/`.
+This document describes the engineering system. The architecture of the Go platform itself is decided through `/design-architecture` and recorded in `docs/adr/`. So far that is the module layout in [ADR 0001](../adr/0001-module-initialisation.md).
 
 ## Components
 
